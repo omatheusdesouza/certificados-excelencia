@@ -83,10 +83,10 @@ body {
 
 /* Faixas azul-noite (topo e rodapé) */
 .band { background: var(--noite); color: #ffffff; }
-.band .wrap { max-width: 60rem; margin: 0 auto; padding: 2.5rem 1.25rem; }
+.band .wrap { max-width: 60rem; margin: 0 auto; padding: 2.5rem 1.25rem; text-align: center; }
 .masthead { border-bottom: 1px solid rgba(220, 172, 39, 0.25); }
-.assin { display: block; width: min(22.5rem, 100%); min-width: 15rem; height: auto; }
-.sobre { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid rgba(220, 172, 39, 0.35); max-width: 36rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.assin { display: block; width: min(22.5rem, 100%); min-width: 15rem; height: auto; margin: 0 auto; }
+.sobre { margin: 2rem auto 0; padding-top: 1.25rem; border-top: 1px solid rgba(220, 172, 39, 0.35); max-width: 36rem; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
 h1 {
   margin: 0;
   font-family: var(--font-display);
@@ -96,7 +96,7 @@ h1 {
   text-wrap: balance;
   color: #ffffff;
 }
-.lede { margin: 0; color: #9FB2C0; max-width: 34rem; }
+.lede { margin: 0 auto; color: #9FB2C0; max-width: 34rem; }
 .until { margin: 0.25rem 0 0; font-size: 0.875rem; font-weight: 500; color: var(--dourado); }
 .until[hidden] { display: none; }
 
@@ -104,16 +104,32 @@ h1 {
   max-width: 60rem;
   margin: 0 auto;
   padding: 2.5rem 1.25rem 3rem;
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
 }
+.page.split { max-width: 80rem; }
+/* Uma coluna centralizada; com a lista de nomes aberta (.split), nomes à esquerda e certificado à direita. */
+.layout { display: flex; flex-direction: column; align-items: center; gap: 2rem; }
+.page.split .layout { display: grid; grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); align-items: start; gap: 2rem 2.5rem; }
+.vazio {
+  display: none;
+  min-height: 18rem;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  border: 1px dashed var(--line);
+  border-radius: 0.875rem;
+  color: var(--muted);
+}
+.vazio p { margin: 0; max-width: 18rem; }
+.page.split .vazio { display: flex; }
+.result:not([hidden]) + .vazio { display: none; }
 
 .search {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 0.875rem;
   padding: 1.5rem;
+  width: 100%;
   max-width: 36rem;
   display: flex;
   flex-direction: column;
@@ -184,8 +200,9 @@ h1 {
   padding: 0.75rem 1.25rem;
   min-height: 3rem;
   cursor: pointer;
-  align-self: flex-start;
+  align-self: center;
 }
+.search .btn { align-self: stretch; }
 .btn:hover { background: var(--accent-strong); }
 .btn[disabled] { opacity: 0.6; cursor: progress; }
 :is(input, select, button, a):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -197,18 +214,19 @@ h1 {
   padding: 0.75rem 0.875rem;
 }
 
-.result { display: flex; flex-direction: column; gap: 1.25rem; }
+.result { display: flex; flex-direction: column; gap: 1.25rem; width: 100%; min-width: 0; }
 .result[hidden] { display: none; }
 .result-head {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
   gap: 1rem;
   border-top: 1px solid var(--gold-line);
   padding-top: 1.5rem;
 }
-.result-id { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.page.split .result-head { border-top: 0; padding-top: 0; }
+.result-id { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; min-width: 0; }
 .result-label { margin: 0; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
 h2 {
   margin: 0;
@@ -220,8 +238,8 @@ h2 {
   overflow-wrap: anywhere;
 }
 .result-info { margin: 0; color: var(--muted); font-size: 0.9375rem; }
-.save { display: flex; flex-direction: column; gap: 0.5rem; }
-.hint { margin: 0; font-size: 0.875rem; color: var(--muted); max-width: 34rem; }
+.save { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+.hint { margin: 0 auto; font-size: 0.875rem; color: var(--muted); max-width: 34rem; text-align: center; }
 .sheets { display: flex; flex-direction: column; gap: 1.25rem; }
 .sheet { margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
 .sheet img {
@@ -234,23 +252,29 @@ h2 {
   border-radius: 0.375rem;
   box-shadow: 0 0.5rem 1.5rem rgba(1, 38, 56, 0.14);
 }
-.sheet figcaption { font-size: 0.875rem; color: var(--muted); }
+.sheet figcaption { font-size: 0.875rem; color: var(--muted); text-align: center; }
 
 .foot-band { border-top: 1px solid rgba(220, 172, 39, 0.35); }
 .foot-band .wrap { padding-top: 1.75rem; padding-bottom: 1.75rem; }
-.foot { display: flex; align-items: center; gap: 1.25rem; font-size: 0.875rem; color: #9FB2C0; }
+.foot { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1rem; font-size: 0.875rem; color: #9FB2C0; }
 .selo { display: block; width: 3.5rem; height: auto; flex: none; }
-.foot-txt { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.foot-txt { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; min-width: 0; }
 .foot p { margin: 0; }
 .foot strong { color: #ffffff; font-weight: 500; }
 
+@media (max-width: 56rem) {
+  .page.split { max-width: 60rem; }
+  .page.split .layout { display: flex; }
+  .page.split .vazio { display: none; }
+  .page.split .result-head { border-top: 1px solid var(--gold-line); padding-top: 1.5rem; }
+}
 @media (max-width: 30rem) {
   .band .wrap { padding: 1.75rem 1rem; }
-  .page { padding: 1.75rem 1rem 2.5rem; gap: 1.5rem; }
+  .page { padding: 1.75rem 1rem 2.5rem; }
+  .layout { gap: 1.5rem; }
   .search { padding: 1.125rem; }
   .fields { grid-template-columns: 1fr; }
   .btn { align-self: stretch; }
-  .foot { align-items: flex-start; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .btn { transition: background-color 120ms ease; }
@@ -268,8 +292,8 @@ h2 {
     </div>
   </div>
 </header>
-<div class="page">
-
+<div class="page" id="page">
+<div class="layout">
   <form class="search" id="busca" novalidate>
     <fieldset class="step">
       <legend class="step-title"><span class="step-n">1</span>Curso ou evento</legend>
@@ -336,6 +360,8 @@ h2 {
     <p class="hint" id="res-dica">O PDF tem todas as páginas. Se o download não começar, toque e segure (ou clique com o botão direito) em cada página para salvar a imagem.</p>
     <div class="sheets" id="sheets"></div>
   </section>
+  <div class="vazio" id="vazio"><p>O certificado aparece aqui. Escolha um nome na lista.</p></div>
+</div>
 </div>
 
 <footer class="band foot-band">
@@ -911,7 +937,7 @@ async function publishToGitHub(api, opts) {
       inSobrenome = el('sobrenome'), btnSearch = el('buscar'), statusEl = el('status'), result = el('resultado'),
       resName = el('res-nome'), resInfo = el('res-info'), sheets = el('sheets'),
       btnSave = el('baixar'), hint = el('res-dica'), inSenha = el('senha'), inFiltro = el('filtro'), listEl = el('pessoas'),
-      listCount = el('lista-conta'), stepNome = el('step-nome'), stepSenha = el('step-senha'), stepLista = el('step-lista'),
+      listCount = el('lista-conta'), stepNome = el('step-nome'), stepSenha = el('step-senha'), stepLista = el('step-lista'), pageEl = el('page'),
       lede = el('lede'), footMsg = el('foot-msg'), selOrgao = el('orgao'), campoOrgao = el('campo-orgao'),
       btnMarcar = el('marcar'), btnLimpar = el('limpar'), selConta = el('sel-conta'), btnVarios = el('baixar-varios');
   var LEDE_NAME = lede.textContent, FOOT_NAME = footMsg.innerHTML, NAME_HELP = 'Use o nome como está na sua inscrição.';
@@ -963,6 +989,7 @@ async function publishToGitHub(api, opts) {
   function applyMode() {
     var c = courseById(selCourse.value), pdf = !!(c && c.mode === 'pdf'), open = !!(pdf && unlocked[c.id]);
     stepNome.hidden = pdf; stepSenha.hidden = !pdf || open; stepLista.hidden = !open;
+    pageEl.classList.toggle('split', open);
     btnSearch.hidden = open; btnSearch.textContent = pdf ? 'Entrar' : 'Buscar certificado';
     lede.textContent = pdf ? 'Escolha o curso ou evento, entre com a senha e localize os participantes.' : LEDE_NAME;
     footMsg.innerHTML = pdf ? '<strong>Não achou o participante?</strong> Confira a grafia no filtro ou fale com a Excelência Educação.' : FOOT_NAME;
