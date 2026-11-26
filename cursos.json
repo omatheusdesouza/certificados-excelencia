@@ -23,6 +23,15 @@
    "lista": "lista.json",
    "mode": "pdf",
    "fileName": "Certificado - Controle Interno Municipal"
+  },
+  {
+   "id": "esocial-2026",
+   "name": "Capacitação na Implantação do eSocial na Administração Pública",
+   "info": "Goiânia-GO · 23 e 24 de novembro de 2026 · 16 horas/aula",
+   "dir": "cursos/esocial-2026/",
+   "lista": "lista.json",
+   "mode": "pdf",
+   "fileName": "Certificado - eSocial na Administração Pública"
   }
  ]
 }
